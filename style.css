@@ -897,10 +897,6 @@ select {
     border: 0;
     border-radius: 0;
   }
-
-  .homepage-quote {
-    display: none;
-  }
 }
 
 .faq-list {
@@ -1197,7 +1193,9 @@ select {
 
 @media (max-width: 720px) {
   .hero-copy > .eyebrow,
-  .hero-form-wrap {
+  .hero-form-wrap,
+  .homepage-quote,
+  .homepage-locations {
     display: none;
   }
 
