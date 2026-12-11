@@ -25,7 +25,6 @@
       slide.inert = i !== index;
       slide.classList.toggle("is-entering", animate && i === index);
     });
-    slides[index].scrollLeft = 0;
     const first = slides.slice(0, index).reduce((count, slide) => count + slide.children.length, 1);
     const last = first + slides[index].children.length - 1;
     position.textContent = `${first}\u2013${last} of ${total}`;
@@ -33,7 +32,7 @@
 
   function schedule() {
     window.clearTimeout(timer);
-    if (paused || !inView || hovered || document.hidden) return;
+    if (mobile.matches || paused || !inView || hovered || document.hidden) return;
     timer = window.setTimeout(() => {
       showSlide(index + 1);
       schedule();
@@ -48,6 +47,7 @@
   }
 
   function step(direction) {
+    if (mobile.matches) return;
     setPaused(true);
     showSlide(index + direction);
   }
@@ -57,6 +57,7 @@
     slides.forEach((slide, i) => {
       slide.replaceChildren(...cards.slice(i * size, (i + 1) * size));
     });
+    controls.hidden = mobile.matches;
     showSlide(0, false);
     schedule();
   }
@@ -65,9 +66,6 @@
   controls.querySelector("[data-review-prev]").addEventListener("click", () => step(-1));
   controls.querySelector("[data-review-next]").addEventListener("click", () => step(1));
   stage.addEventListener("focusin", () => setPaused(true));
-  stage.addEventListener("pointerdown", () => {
-    if (mobile.matches) setPaused(true);
-  });
   stage.addEventListener("pointerenter", (event) => {
     hovered = event.pointerType === "mouse";
     schedule();
@@ -84,7 +82,6 @@
 
   stage.classList.add("is-rotating");
   arrangeSlides();
-  controls.hidden = false;
   setPaused(paused);
 
   if ("IntersectionObserver" in window) {

@@ -575,18 +575,13 @@ select {
 }
 
 @media (max-width: 720px) {
-  .review-slide {
-    grid-auto-flow: column;
-    grid-auto-columns: min(88%, 23rem);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    padding: 0.25rem 0.2rem 0.8rem;
+  .review-carousel .review-controls,
+  .review-slide[inert] {
+    display: none;
   }
 
-  .review-tile {
-    min-width: 0;
-    scroll-snap-align: start;
+  .review-slide.is-entering {
+    animation: none;
   }
 }
 
