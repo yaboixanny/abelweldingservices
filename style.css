@@ -916,7 +916,8 @@ select {
 }
 
 @media (max-width: 720px) {
-  .hero-copy > .eyebrow {
+  .hero-copy > .eyebrow,
+  .hero-form-wrap {
     display: none;
   }
 
