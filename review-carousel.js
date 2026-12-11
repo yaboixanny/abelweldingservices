@@ -10,7 +10,9 @@
   const toggle = controls.querySelector("[data-review-toggle]");
   const position = controls.querySelector(".review-position");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const total = stage.querySelectorAll(".review-tile").length;
+  const mobile = window.matchMedia("(max-width: 720px)");
+  const cards = Array.from(stage.querySelectorAll(".review-tile"));
+  const total = cards.length;
   let index = 0;
   let paused = motion.matches;
   let inView = !("IntersectionObserver" in window);
@@ -23,6 +25,7 @@
       slide.inert = i !== index;
       slide.classList.toggle("is-entering", animate && i === index);
     });
+    slides[index].scrollLeft = 0;
     const first = slides.slice(0, index).reduce((count, slide) => count + slide.children.length, 1);
     const last = first + slides[index].children.length - 1;
     position.textContent = `${first}\u2013${last} of ${total}`;
@@ -49,10 +52,22 @@
     showSlide(index + direction);
   }
 
+  function arrangeSlides() {
+    const size = mobile.matches ? 6 : 4;
+    slides.forEach((slide, i) => {
+      slide.replaceChildren(...cards.slice(i * size, (i + 1) * size));
+    });
+    showSlide(0, false);
+    schedule();
+  }
+
   toggle.addEventListener("click", () => setPaused(!paused));
   controls.querySelector("[data-review-prev]").addEventListener("click", () => step(-1));
   controls.querySelector("[data-review-next]").addEventListener("click", () => step(1));
   stage.addEventListener("focusin", () => setPaused(true));
+  stage.addEventListener("pointerdown", () => {
+    if (mobile.matches) setPaused(true);
+  });
   stage.addEventListener("pointerenter", (event) => {
     hovered = event.pointerType === "mouse";
     schedule();
@@ -65,9 +80,10 @@
   motion.addEventListener("change", (event) => {
     if (event.matches) setPaused(true);
   });
+  mobile.addEventListener("change", arrangeSlides);
 
   stage.classList.add("is-rotating");
-  showSlide(0, false);
+  arrangeSlides();
   controls.hidden = false;
   setPaused(paused);
 

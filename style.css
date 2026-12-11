@@ -552,6 +552,9 @@ select {
 }
 
 .review-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   padding: 0.1rem 0.55rem;
   border-radius: 999px;
   background: var(--panel-alt);
@@ -569,6 +572,22 @@ select {
 
 .review-tile blockquote {
   margin: 0.75rem 0 0;
+}
+
+@media (max-width: 720px) {
+  .review-slide {
+    grid-auto-flow: column;
+    grid-auto-columns: min(88%, 23rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding: 0.25rem 0.2rem 0.8rem;
+  }
+
+  .review-tile {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
 }
 
 .section h2 {
