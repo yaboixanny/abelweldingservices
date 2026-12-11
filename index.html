@@ -51,7 +51,7 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=20261211-6" />
+    <link rel="stylesheet" href="style.css?v=20261211-7" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -299,28 +299,28 @@
         </div>
       </section>
 
-      <section class="section gallery-section">
+      <section class="section gallery-section homepage-gallery">
         <div class="section-heading">
           <h2>See Our Welding Work Across Broward County</h2>
         </div>
         <div class="gallery-grid">
           <div class="gallery-card">
-            <img src="abelwelding1.webp" alt="Welder working with heavy sparks on a Broward County project" />
+            <img src="abelwelding1.webp" alt="Welder working with heavy sparks on a Broward County project" width="765" height="1020" loading="lazy" />
           </div>
           <div class="gallery-card">
-            <img src="abelwelding2.webp" alt="Custom steel stair fabrication project in Broward County" />
+            <img src="abelwelding2.webp" alt="Custom steel stair fabrication project in Broward County" width="765" height="1020" loading="lazy" />
           </div>
           <div class="gallery-card">
-            <img src="abelwelding3.webp" alt="Shop welding on a steel pipe section" />
+            <img src="abelwelding3.webp" alt="Shop welding on a steel pipe section" width="600" height="800" loading="lazy" />
           </div>
           <div class="gallery-card">
-            <img src="abelwelding4.webp" alt="Outdoor structural steel frame installation work" />
+            <img src="abelwelding4.webp" alt="Outdoor structural steel frame installation work" width="600" height="800" loading="lazy" />
           </div>
           <div class="gallery-card">
-            <img src="abelwelding5.webp" alt="Night welding work on a large pipe section" />
+            <img src="abelwelding5.webp" alt="Night welding work on a large pipe section" width="675" height="800" loading="lazy" />
           </div>
           <div class="gallery-card">
-            <img src="abelwelding6.webp" alt="Welder installing structural steel on site" />
+            <img src="abelwelding6.webp" alt="Welder installing structural steel on site" width="600" height="800" loading="lazy" />
           </div>
         </div>
       </section>
@@ -330,28 +330,28 @@
           <p class="eyebrow">How it works</p>
           <h2>What Happens When You Call</h2>
         </div>
-        <div class="process-grid">
-          <article class="process-card">
-            <span>1</span>
+        <ol class="call-timeline" role="list">
+          <li class="process-card">
+            <span class="call-timeline-number" aria-hidden="true">01</span>
             <h3>Call or request an estimate</h3>
             <p>Tell us what needs repair, fabrication, or on-site welding support.</p>
-          </article>
-          <article class="process-card">
-            <span>2</span>
+          </li>
+          <li class="process-card">
+            <span class="call-timeline-number" aria-hidden="true">02</span>
             <h3>We review the job</h3>
             <p>We confirm scope, timing, access details, and the best approach for the work.</p>
-          </article>
-          <article class="process-card">
-            <span>3</span>
+          </li>
+          <li class="process-card">
+            <span class="call-timeline-number" aria-hidden="true">03</span>
             <h3>You get a clear quote</h3>
             <p>We outline the plan and pricing before any work begins.</p>
-          </article>
-          <article class="process-card">
-            <span>4</span>
+          </li>
+          <li class="process-card">
+            <span class="call-timeline-number" aria-hidden="true">04</span>
             <h3>We complete the welding</h3>
             <p>Clean execution, durable results, and a finished product built to last.</p>
-          </article>
-        </div>
+          </li>
+        </ol>
       </section>
 
       <section class="section faq">
@@ -398,8 +398,8 @@
         </div>
       </section>
 
-      <div id="quote-anchor"></div>
-      <section class="section final-cta" id="quote">
+      <div id="quote-anchor" class="homepage-quote"></div>
+      <section class="section final-cta homepage-quote" id="quote">
         <div class="section-heading">
           <p class="eyebrow">Ready to get started?</p>
           <h2>Broward County’s Trusted Welding Team</h2>
@@ -559,6 +559,16 @@
       window.addEventListener("resize", updateDesktopEstimateWidget);
       window.addEventListener("resize", updateMobileCta);
       window.addEventListener("load", updateMobileCta);
+
+      const callTimeline = document.querySelector(".call-timeline");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const timelineObserver = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          callTimeline.classList.add("is-in-view");
+          timelineObserver.disconnect();
+        });
+        timelineObserver.observe(callTimeline);
+      }
     </script>
   </body>
 </html>

@@ -798,6 +798,111 @@ select {
   height: auto;
 }
 
+.call-timeline {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0 0 0 2.9rem;
+  list-style: none;
+}
+
+.call-timeline::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1.15rem auto 1.15rem 1.1rem;
+  width: 2px;
+  background: linear-gradient(var(--accent), var(--accent-strong));
+  transform-origin: top;
+}
+
+.call-timeline .process-card {
+  position: relative;
+  min-width: 0;
+  padding: 1rem;
+}
+
+.call-timeline .call-timeline-number {
+  position: absolute;
+  top: 1rem;
+  left: -2.9rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.call-timeline h3,
+.call-timeline p {
+  margin-top: 0;
+}
+
+.call-timeline p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+@media (min-width: 981px) {
+  .call-timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 2.9rem 0 0;
+  }
+
+  .call-timeline::before {
+    inset: 1.1rem 1.15rem auto;
+    width: auto;
+    height: 2px;
+    transform-origin: left;
+  }
+
+  .call-timeline .call-timeline-number {
+    top: -2.9rem;
+    left: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .call-timeline.is-in-view::before {
+    animation: timeline-trace 650ms ease-out both;
+  }
+}
+
+@keyframes timeline-trace {
+  from { clip-path: inset(0 100% 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (max-width: 720px) {
+  .section.homepage-gallery {
+    width: 100%;
+    padding-inline: 0;
+  }
+
+  .homepage-gallery .section-heading {
+    padding-inline: 1.35rem;
+  }
+
+  .homepage-gallery .gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .homepage-gallery .gallery-card {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .homepage-quote {
+    display: none;
+  }
+}
+
 .faq-list {
   display: grid;
   gap: 0.9rem;
