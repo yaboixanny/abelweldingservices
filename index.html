@@ -51,7 +51,7 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=20261211-2" />
+    <link rel="stylesheet" href="style.css?v=20261211-3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -96,7 +96,7 @@
             <h1>Mobile Welding Across Broward County</h1>
             <ul class="hero-text hero-bullets">
               <li><strong>Steel, aluminum, and pipe welding</strong> for homes, businesses, marinas, and job sites</li>
-              <li><strong>Mobile service across Broward County:</strong> Fort Lauderdale, Hollywood, Pembroke Pines, Coral Springs, and more</li>
+              <li id="mobile-call-trigger"><strong>Mobile service across Broward County:</strong> Fort Lauderdale, Hollywood, Pembroke Pines, Coral Springs, and more</li>
               <li><strong>Free on-site estimates</strong> with clear, upfront pricing</li>
             </ul>
             <div class="hero-actions">
@@ -159,11 +159,19 @@
         <div class="section-heading">
           <p class="eyebrow">Client feedback</p>
           <h2>What Our Clients Across Broward County Say About Our Welding Work</h2>
-          <img
-            class="reviews-summary-image"
-            src="google-reviews-summary.png"
-            alt="Abel Welding Services Inc Google reviews summary showing 5.0 stars and 61 Google reviews"
-          />
+          <div class="google-rating-card">
+            <div class="google-rating-brand">
+              <img src="google-review-logo.svg" alt="" width="24" height="24" />
+              <strong>Google Reviews</strong>
+            </div>
+            <div class="google-rating-details">
+              <strong class="google-rating-score" aria-label="5.0 out of 5">5.0</strong>
+              <div>
+                <div class="google-rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div>Based on <strong>61</strong> reviews</div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="review-grid">
           <article class="review-card">
@@ -405,6 +413,8 @@
       const heroSection = document.querySelector(".hero");
       const desktopEstimateWidget = document.querySelector(".desktop-estimate-widget");
       const mobileCta = document.querySelector(".mobile-cta");
+      const mobileCallTrigger = document.querySelector("#mobile-call-trigger");
+      const topbar = document.querySelector(".topbar");
 
       function updateDesktopEstimateWidget() {
         if (!desktopEstimateWidget) return;
@@ -431,9 +441,10 @@
           return;
         }
 
-        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const threshold = Math.max(scrollableHeight * 0.1, 80);
-        mobileCta.classList.toggle("is-visible", window.scrollY > threshold);
+        mobileCta.classList.toggle(
+          "is-visible",
+          mobileCallTrigger.getBoundingClientRect().bottom <= topbar.getBoundingClientRect().bottom
+        );
       }
 
       updateDesktopEstimateWidget();
@@ -442,6 +453,7 @@
       window.addEventListener("scroll", updateMobileCta, { passive: true });
       window.addEventListener("resize", updateDesktopEstimateWidget);
       window.addEventListener("resize", updateMobileCta);
+      window.addEventListener("load", updateMobileCta);
     </script>
   </body>
 </html>

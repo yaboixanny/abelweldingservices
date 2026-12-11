@@ -411,6 +411,44 @@ select {
   border-radius: 18px;
 }
 
+.google-rating-card {
+  width: min(100%, 25rem);
+  padding: clamp(0.85rem, 4vw, 1.45rem);
+  border: 2px solid #86b59a;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 6px 6px 0 #c5dfcf;
+  color: #465e54;
+}
+
+.google-rating-brand,
+.google-rating-details {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.google-rating-details {
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.google-rating-score {
+  color: #1d3931;
+  font-size: clamp(2.8rem, 10vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.google-rating-stars {
+  color: #b47500;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
 .section h2 {
   font-size: clamp(2.1rem, 4vw, 3.4rem);
 }
