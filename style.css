@@ -449,6 +449,128 @@ select {
   line-height: 1.2;
 }
 
+.review-controls:not([hidden]),
+.review-byline,
+.review-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.review-controls:not([hidden]) {
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.review-controls button {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.review-controls button:hover {
+  background: var(--panel-alt);
+}
+
+.review-position {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.review-slides,
+.review-slide {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.review-slides.is-rotating .review-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.review-slide[inert] {
+  visibility: hidden;
+}
+
+.review-slide.is-entering {
+  animation: review-float-in 360ms ease-out both;
+}
+
+@keyframes review-float-in {
+  from { opacity: 0; transform: translateY(0.55rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-slide.is-entering {
+    animation: none;
+  }
+}
+
+@media (min-width: 721px) {
+  .review-slide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(max-content, 1fr));
+  }
+}
+
+.review-tile {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 5px 16px rgba(78, 56, 16, 0.09);
+}
+
+.review-avatar {
+  display: grid;
+  flex: 0 0 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #1d3931;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.review-byline h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.review-byline a:hover {
+  text-decoration: underline;
+}
+
+.review-meta {
+  flex-wrap: wrap;
+}
+
+.review-source {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--panel-alt);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.review-price {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.review-tile blockquote {
+  margin: 0.75rem 0 0;
+}
+
 .section h2 {
   font-size: clamp(2.1rem, 4vw, 3.4rem);
 }
