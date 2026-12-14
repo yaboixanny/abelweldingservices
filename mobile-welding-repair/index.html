@@ -95,7 +95,7 @@
             <p class="eyebrow">On-site welding repairs in Broward County</p>
             <h1>Mobile Welding Repair in Broward County</h1>
             <ul class="hero-text hero-bullets">
-              <li>On-site repairs for gates, railings, steel, and equipment</li>
+              <li id="mobile-call-trigger">On-site repairs for gates, railings, steel, and equipment</li>
               <li>Mobile service for homes, businesses, and active job sites</li>
               <li>Free estimates with clear, upfront repair pricing</li>
             </ul>
@@ -159,35 +159,147 @@
         <div class="section-heading">
           <p class="eyebrow">Client feedback</p>
           <h2>What Broward County Clients Say About Our Welding Repairs</h2>
-          <img
-            class="reviews-summary-image"
-            src="../google-reviews-summary.png"
-            alt="Abel Welding Services Inc Google reviews summary showing 5.0 stars and 61 Google reviews"
-          />
+          <div class="google-rating-card">
+            <div class="google-rating-brand">
+              <img src="../google-review-logo.svg" alt="" width="24" height="24" />
+              <strong>Google Reviews</strong>
+            </div>
+            <div class="google-rating-details">
+              <strong class="google-rating-score" aria-label="5.0 out of 5">5.0</strong>
+              <div>
+                <div class="google-rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div>Based on <strong>61</strong> reviews</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="review-grid">
-          <article class="review-card">
-            <img src="../review-1.webp" alt="Google review from George Ellis for Abel Welding Services" />
-          </article>
-          <article class="review-card">
-            <img src="../review-2.webp" alt="Google review from Michael Ramirez for Abel Welding Services" />
-          </article>
-          <article class="review-card">
-            <img src="../review-3.webp" alt="Google review from Fernando Arias for Abel Welding Services" />
-          </article>
-          <article class="review-card">
-            <img src="../review-4.webp" alt="Google review from Thaddeus Buckley for Abel Welding Services" />
-          </article>
-          <article class="review-card">
-            <img src="../review-5.webp" alt="Google review from Fernando Arias for Abel Welding Services" />
-          </article>
-          <article class="review-card">
-            <img src="../review-6.webp" alt="Google review from Jose Rivas for Abel Welding Services" />
-          </article>
+        <div class="review-carousel" role="group" aria-label="Customer reviews">
+          <div class="review-controls" hidden>
+            <button type="button" data-review-toggle>Pause rotation</button>
+            <button type="button" data-review-prev>Previous</button>
+            <button type="button" data-review-next>Next</button>
+            <span class="review-position" aria-live="off">1&ndash;4 of 8</span>
+          </div>
+          <div class="review-slides">
+            <div class="review-slide">
+              <article class="review-tile">
+                <div class="review-byline">
+                  <span class="review-avatar" aria-hidden="true">KC</span>
+                  <div>
+                    <h3><a href="https://www.google.com/maps/contrib/103399008689881017901/reviews?hl=en-CA">Kevin Camerson</a></h3>
+                    <div class="review-meta">
+                      <span class="google-rating-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      <span class="review-source"><img src="../google-review-logo.svg" alt="" width="14" height="14" /> Google</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="review-price">Great price</p>
+                <blockquote>Abel Welding Services recently completed a tie-in outage completing 23 100% X-ray carbon steel pipe welds ranging from 2&rdquo;-4&rdquo; safely and on schedule. Looking forward to using Abel Welding Services on future projects.</blockquote>
+              </article>
+              <article class="review-tile">
+                <div class="review-byline">
+                  <span class="review-avatar" aria-hidden="true">TB</span>
+                  <div>
+                    <h3><a href="https://www.google.com/maps/contrib/106557707462599463310/reviews?hl=en-CA">Thaddeus Buckley</a></h3>
+                    <div class="review-meta">
+                      <span class="google-rating-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      <span class="review-source"><img src="../google-review-logo.svg" alt="" width="14" height="14" /> Google</span>
+                    </div>
+                  </div>
+                </div>
+                <blockquote>Abel does excellent work on difficult projects, he is always responsive and has the technical skills to perform all types of welding SMAW, GMAW (MIG), GTAW (TIG).</blockquote>
+              </article>
+              <article class="review-tile">
+                <div class="review-byline">
+                  <span class="review-avatar" aria-hidden="true">KD</span>
+                  <div>
+                    <h3><a href="https://www.google.com/maps/contrib/112339487275855000499/reviews?hl=en-CA">Kevin Dunhill</a></h3>
+                    <div class="review-meta">
+                      <span class="google-rating-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      <span class="review-source"><img src="../google-review-logo.svg" alt="" width="14" height="14" /> Google</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="review-price">Reasonable price</p>
+                <blockquote>Came in and helped us fix a problem that was under a tight deadline with precision and professionalism.</blockquote>
+              </article>
+              <article class="review-tile">
+                <div class="review-byline">
+                  <span class="review-avatar" aria-hidden="true">JR</span>
+                  <div>
+                    <h3><a href="https://www.google.com/maps/contrib/117719831919865591863/reviews?hl=en-CA">Jose Rivas</a></h3>
+                    <div class="review-meta">
+                      <span class="google-rating-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      <span class="review-source"><img src="../google-review-logo.svg" alt="" width="14" height="14" /> Google</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="review-price">Reasonable price</p>
+                <blockquote>Abel does a great job and has a excellent customer service. They have done several jobs of welding. We have been doing business with Abel for the past 15 years.</blockquote>
+              </article>
+            </div>
+            <div class="review-slide">
+              <article class="review-tile">
+                <div class="review-byline">
+                  <span class="review-avatar" aria-hidden="true">KS</span>
+                  <div>
+                    <h3><a href="https://www.google.com/maps/contrib/109472281746245309966/reviews?hl=en-CA">kie siong so</a></h3>
+                    <div class="review-meta">
+                      <span class="google-rating-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      <span class="review-source"><img src="../google-review-logo.svg" alt="" width="14" height="14" /> Google</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="review-price">Great price</p>
+                <blockquote>Abel Welding Services give the best job well done at a great price, Abel is such a nice person to deal with and he is doing a clean great quality of work</blockquote>
+              </article>
+              <article class="review-tile">
+                <div class="review-byline">
+                  <span class="review-avatar" aria-hidden="true">YW</span>
+                  <div>
+                    <h3><a href="https://www.google.com/maps/contrib/116825332213452577943/reviews?hl=en-CA">Yasmany Wong</a></h3>
+                    <div class="review-meta">
+                      <span class="google-rating-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      <span class="review-source"><img src="../google-review-logo.svg" alt="" width="14" height="14" /> Google</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="review-price">Great price</p>
+                <blockquote>This company is very professional. Great service. I recommend their business.</blockquote>
+              </article>
+              <article class="review-tile">
+                <div class="review-byline">
+                  <span class="review-avatar" aria-hidden="true">FA</span>
+                  <div>
+                    <h3><a href="https://www.google.com/maps/contrib/105146222794705318942/reviews?hl=en-CA">Fernando Arias</a></h3>
+                    <div class="review-meta">
+                      <span class="google-rating-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      <span class="review-source"><img src="../google-review-logo.svg" alt="" width="14" height="14" /> Google</span>
+                    </div>
+                  </div>
+                </div>
+                <blockquote>Abel the owner, is a very detailed oriented person and diligent at his work and goes far beyond what is required you won&rsquo;t be disappointed if you use him for your projects big or small.</blockquote>
+              </article>
+              <article class="review-tile">
+                <div class="review-byline">
+                  <span class="review-avatar" aria-hidden="true">DH</span>
+                  <div>
+                    <h3><a href="https://www.google.com/maps/contrib/113954575113963954536/reviews?hl=en-CA">Don Hering</a></h3>
+                    <div class="review-meta">
+                      <span class="google-rating-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      <span class="review-source"><img src="../google-review-logo.svg" alt="" width="14" height="14" /> Google</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="review-price">Great price</p>
+                <blockquote>Abel is the guy we called when we needed anything welded. He showed up when scheduled and we never questioned that it would be a perfect weld.</blockquote>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="section gallery-section">
+      <section class="section gallery-section homepage-gallery">
         <div class="section-heading">
           <h2>See Our Welding Work Across Broward County</h2>
         </div>
@@ -218,28 +330,24 @@
           <p class="eyebrow">How it works</p>
           <h2>How Mobile Welding Repair Works</h2>
         </div>
-        <div class="process-grid">
-          <article class="process-card">
-            <span>1</span>
+        <ol class="call-timeline" role="list">
+          <li class="process-card"><span class="call-timeline-number" aria-hidden="true">01</span>
             <h3>Tell us what broke</h3>
             <p>Call or send the repair details, location, material, and photos if available.</p>
-          </article>
-          <article class="process-card">
-            <span>2</span>
+          </li>
+          <li class="process-card"><span class="call-timeline-number" aria-hidden="true">02</span>
             <h3>We assess the repair</h3>
             <p>We confirm the damage, access, timing, and the safest repair approach.</p>
-          </article>
-          <article class="process-card">
-            <span>3</span>
+          </li>
+          <li class="process-card"><span class="call-timeline-number" aria-hidden="true">03</span>
             <h3>You get clear pricing</h3>
             <p>We explain the repair plan and estimate before welding begins.</p>
-          </article>
-          <article class="process-card">
-            <span>4</span>
+          </li>
+          <li class="process-card"><span class="call-timeline-number" aria-hidden="true">04</span>
             <h3>We repair it on site</h3>
             <p>Our mobile welder completes the work at your home, property, facility, or job site.</p>
-          </article>
-        </div>
+          </li>
+        </ol>
       </section>
 
       <section class="section faq">
@@ -286,8 +394,8 @@
         </div>
       </section>
 
-      <div id="quote-anchor"></div>
-      <section class="section final-cta" id="quote">
+      <div id="quote-anchor" class="homepage-quote"></div>
+      <section class="section final-cta homepage-quote" id="quote">
         <div class="section-heading">
           <p class="eyebrow">Ready to get started?</p>
           <h2>Get Mobile Welding Repair in Broward County</h2>
@@ -364,7 +472,7 @@
               title="Abel Welding Services Inc map"
             ></iframe>
           </div>
-          <div class="location-list-card">
+          <div class="location-list-card homepage-locations">
             <h3>Main service locations</h3>
             <ul class="location-list">
               <li>Broward County</li>
@@ -401,10 +509,13 @@
       <a href="tel:+19544481197" onclick="gtag('event', 'conversion', {'send_to': 'AW-18290450782/YguZCLyflNAcEN7CyJFE'});"><span>Call Abel</span><span class="call-pill-icon" aria-hidden="true">&#9742;</span><span>(954) 448-1197</span></a>
     </div>
     <script src="../form-tracking.js"></script>
+    <script src="../review-carousel.js?v=20261211-6" defer></script>
     <script>
       const heroSection = document.querySelector(".hero");
       const desktopEstimateWidget = document.querySelector(".desktop-estimate-widget");
       const mobileCta = document.querySelector(".mobile-cta");
+      const mobileCallTrigger = document.querySelector("#mobile-call-trigger");
+      const topbar = document.querySelector(".topbar");
 
       function updateDesktopEstimateWidget() {
         if (!desktopEstimateWidget) return;
@@ -431,9 +542,7 @@
           return;
         }
 
-        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const threshold = Math.max(scrollableHeight * 0.1, 80);
-        mobileCta.classList.toggle("is-visible", window.scrollY > threshold);
+        mobileCta.classList.toggle("is-visible", mobileCallTrigger.getBoundingClientRect().bottom <= topbar.getBoundingClientRect().bottom);
       }
 
       updateDesktopEstimateWidget();
@@ -442,6 +551,17 @@
       window.addEventListener("scroll", updateMobileCta, { passive: true });
       window.addEventListener("resize", updateDesktopEstimateWidget);
       window.addEventListener("resize", updateMobileCta);
+      window.addEventListener("load", updateMobileCta);
+
+      const callTimeline = document.querySelector(".call-timeline");
+      if (callTimeline && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const timelineObserver = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          callTimeline.classList.add("is-in-view");
+          timelineObserver.disconnect();
+        });
+        timelineObserver.observe(callTimeline);
+      }
     </script>
   </body>
 </html>
